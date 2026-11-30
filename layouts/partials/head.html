@@ -2,6 +2,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
 
+{{- /* A site can supply partials/seo/head.html for the description, canonical, robots, Open Graph,
+       Twitter, JSON-LD and feed tags. Without it, nothing extra is emitted. */}}
+{{- if templates.Exists "partials/seo/head.html" }}
+{{- partial "seo/head.html" . }}
+{{- end }}
+
 {{- with resources.Get "css/style.css" }}
 	{{- $style := . | resources.ExecuteAsTemplate "css/style.css" $ }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
