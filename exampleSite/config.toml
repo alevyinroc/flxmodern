@@ -11,6 +11,8 @@ locale = "en-us"
   colorMode = "light"
   # Number of recent posts shown in the sidebar. Defaults to 5 in the theme if omitted.
   recentPosts = 5
+  # Placeholder text in the sidebar search box (default "Site Search")
+  # searchPlaceholder = "Site Search"
 
 [markup.goldmark.parser.heading]
   # Auto-generate IDs for headings so they can be linked directly
