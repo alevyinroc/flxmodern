@@ -71,5 +71,22 @@
 
   adjustSidebarToc();
   window.addEventListener('resize', adjustSidebarToc);
+
+  // Line the top of the sidebar up with the first post box. On list pages a
+  // heading and date sit above that box, and their height varies.
+  function alignSidebar(){
+    const area = document.querySelector('.content-area');
+    const sidebar = document.querySelector('.sidebar');
+    const firstBox = document.querySelector('.main-column .post-item, .main-column .post');
+    if(!area || !sidebar) return;
+    const offset = (window.innerWidth > 900 && firstBox)
+      ? firstBox.getBoundingClientRect().top - area.getBoundingClientRect().top
+      : 0;
+    sidebar.style.marginTop = offset + 'px';
+  }
+
+  alignSidebar();
+  window.addEventListener('load', alignSidebar);
+  window.addEventListener('resize', alignSidebar);
 })();
 
