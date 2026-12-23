@@ -96,7 +96,7 @@ Use a full URL instead of a username when the profile does not follow the servic
 - `theme.toml` — Hugo theme metadata and social-widget configuration notes.
 - `go.mod` — module identity for Hugo module and local `replace` development workflows.
 - `layouts/_default/baseof.html` — shared page shell and partial slots.
-- `layouts/index.html`, `layouts/_default/home.html`, `layouts/_default/list.html` — home and paginated listing views.
+- `layouts/_default/home.html`, `layouts/_default/list.html` — home and paginated listing views.
 - `layouts/_default/single.html` — post metadata, categories, body, navigation, author cards, and comments.
 - `layouts/_default/terms.html` — category index.
 - `layouts/authors/list.html`, `layouts/authors/single.html` — author directory and profile pages.
