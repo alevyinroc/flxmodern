@@ -265,6 +265,9 @@ body.dark .switch-knob{transform:translateX(1.25rem)}
 @media (max-width:900px){
   .content-area{flex-direction:column}
   .main-column,.sidebar{width:100%}
+  /* Same space as between sidebar boxes: their 1rem margin plus the 0.75rem gap.
+     The percentage gap used side by side collapses to nothing when stacked. */
+  .content-area{gap:1.75rem}
 }
 
 /* Sidebar inner container: stick the whole set of widgets as a block */
