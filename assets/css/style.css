@@ -113,6 +113,12 @@ body.dark .categories-dropdown a:hover{
 .widget-panel ul{margin:0;padding:0;list-style:none}
 .widget-panel li{padding:0.3rem 0}
 
+/* Search widget */
+.widget-search form{display:flex;flex-wrap:wrap;gap:0.5rem}
+.widget-search input[type=search]{flex:1 1 8rem;min-width:0}
+.widget-search input,.widget-search button{font:inherit;color:var(--text);background:transparent;border:1px solid rgba(127,127,127,0.4);border-radius:8px;padding:0.4rem 0.6rem}
+.widget-search button{cursor:pointer}
+
 /* Social widget */
 .widget-social .social-list{display:flex;flex-direction:column;gap:0.4rem;margin:0;padding:0;list-style:none}
 .widget-social .social-item a{display:inline-flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--text);padding:0.6rem 0.75rem;border-radius:10px}
