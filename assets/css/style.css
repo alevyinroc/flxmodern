@@ -308,6 +308,7 @@ body.dark .switch-knob{transform:translateX(1.25rem)}
 /* About the Author (post footer) */
 .about-author{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--panel-border)}
 .author-card{display:flex;gap:1rem;align-items:flex-start}
+.author-card + .author-card{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--panel-border)}
 .author-card .author-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover}
 .author-card .author-meta h3{margin:0}
 .author-role{color:var(--muted);font-size:0.95rem;margin-top:0.25rem}
