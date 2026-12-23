@@ -3,20 +3,32 @@
   const root = document.documentElement;
   const key = 'flxmodern-color-mode';
 
-  function apply(mode){
-    if(mode === 'dark') document.body.classList.add('dark'); else document.body.classList.remove('dark');
-    localStorage.setItem(key, mode);
+  // The starting mode is set by partials/color-mode.html
+  function apply(dark){
+    document.body.classList.toggle('dark', dark);
+    document.body.classList.toggle('light', !dark);
+    sync();
   }
 
+  // Tell screen readers which way the switch is set
+  function sync(){
+    if(btn) btn.setAttribute('aria-checked', document.body.classList.contains('dark'));
+  }
+
+  // Only a click is remembered, so visitors who never click follow their device
   function toggle(){
-    const now = document.body.classList.contains('dark') ? 'light' : 'dark';
-    apply(now);
+    const dark = !document.body.classList.contains('dark');
+    apply(dark);
+    localStorage.setItem(key, dark ? 'dark' : 'light');
   }
 
-  const saved = localStorage.getItem(key);
-  if(saved) apply(saved);
-
+  sync();
   if(btn) btn.addEventListener('click', toggle);
+
+  // Follow the device if it changes while the page is open
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if(!localStorage.getItem(key)) apply(e.matches);
+  });
 
   // Make subheadings clickable anchors
   document.querySelectorAll('.post-content h2[id], .post-content h3[id], .post-content h4[id]').forEach(heading => {

@@ -1,0 +1,13 @@
+{{- /* Runs before the page paints, so there is no flash of the wrong colors.
+   A saved choice from the switch wins; otherwise a dark device gets dark mode;
+   otherwise the site's params.colorMode stands. */ -}}
+<script>
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('flxmodern-color-mode'); } catch (e) {}
+    var dark = saved ? saved === 'dark'
+      : document.body.classList.contains('dark') || matchMedia('(prefers-color-scheme: dark)').matches;
+    document.body.classList.toggle('dark', dark);
+    document.body.classList.toggle('light', !dark);
+  })();
+</script>

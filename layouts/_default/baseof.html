@@ -4,6 +4,7 @@
     {{ partial "head.html" . }}
   </head>
   <body class="{{ with .Site.Params.colorMode }}{{ . }}{{ else }}light{{ end }}">
+    {{ partial "color-mode.html" . }}
     {{ partial "header.html" . }}
 
     <main class="site-wrap">

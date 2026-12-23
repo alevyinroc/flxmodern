@@ -115,7 +115,13 @@ a{text-decoration:none}
 .site-header{border-bottom:4px solid #cc7325}
 .site-footer{padding:2rem 0;margin-top:2rem}
 .main-nav a:hover,.main-nav li.active > a{color:var(--header-accent)}
-#theme-toggle{font:inherit;color:var(--header-text);background:transparent;border:1px solid rgba(242,227,198,0.45);border-radius:8px;padding:0.3rem 0.7rem;cursor:pointer}
+/* Light/dark switch: follows body.dark, so it always shows the current mode */
+#theme-toggle{display:inline-flex;align-items:center;gap:0.5rem;font:inherit;font-size:0.9rem;color:var(--header-text);background:none;border:0;padding:0.25rem 0;cursor:pointer}
+.mode-label{opacity:0.6}
+body:not(.dark) .mode-light,body.dark .mode-dark{opacity:1;font-weight:700}
+.switch-track{position:relative;width:2.75rem;height:1.5rem;border:1px solid rgba(242,227,198,0.6);border-radius:999px}
+.switch-knob{position:absolute;top:2px;left:2px;width:calc(1.5rem - 6px);height:calc(1.5rem - 6px);border-radius:50%;background:var(--header-accent);transition:transform 0.2s}
+body.dark .switch-knob{transform:translateX(1.25rem)}
 
 /* Post panels (single + index) */
 .post{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:1.25rem}
