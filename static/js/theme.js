@@ -40,6 +40,18 @@
     });
   }
 
+  // Offer a way back once the reader is well down the page
+  const toTop = document.getElementById('to-top');
+  if(toTop){
+    const update = () => { toTop.hidden = window.scrollY < 400; };
+    window.addEventListener('scroll', update, {passive: true});
+    update();
+    toTop.addEventListener('click', () => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'});
+    });
+  }
+
   // Make subheadings clickable anchors
   document.querySelectorAll('.post-content h2[id], .post-content h3[id], .post-content h4[id]').forEach(heading => {
     heading.addEventListener('click', () => {

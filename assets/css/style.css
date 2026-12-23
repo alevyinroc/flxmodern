@@ -124,6 +124,9 @@ a{text-decoration:none}
 .site-header,.site-footer{background:var(--header-bg);color:var(--header-text);--text:var(--header-text);--accent:var(--header-accent)}
 .site-header{border-bottom:4px solid #cc7325}
 .site-footer{padding:2rem 0;margin-top:2rem}
+/* Return to top: floats bottom right once the page is scrolled */
+#to-top{position:fixed;right:1rem;bottom:1rem;z-index:20;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:#f2e3c6;background:#1b3438;border:2px solid #cc7325;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.25);cursor:pointer}
+#to-top[hidden]{display:none}
 .main-nav a:hover,.main-nav li.active > a{color:var(--header-accent)}
 /* Light/dark switch: follows body.dark, so it always shows the current mode */
 #theme-toggle{display:inline-flex;align-items:center;gap:0.5rem;font:inherit;font-size:0.9rem;color:var(--header-text);background:none;border:0;padding:0.25rem 0;cursor:pointer}
@@ -268,6 +271,8 @@ body.dark .switch-knob{transform:translateX(1.25rem)}
   /* Same space as between sidebar boxes: their 1rem margin plus the 0.75rem gap.
      The percentage gap used side by side collapses to nothing when stacked. */
   .content-area{gap:1.75rem}
+  /* Room for the return-to-top button under the footer text */
+  .site-footer{padding-bottom:4.5rem}
 }
 
 /* Sidebar inner container: stick the whole set of widgets as a block */
