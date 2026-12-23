@@ -23,18 +23,21 @@
 
     <div class="post-content">{{ .Content }}</div>
 
-      <nav class="post-navigation">
-        <div class="post-nav-prev">
-          {{ if .PrevInSection }}
-            <a href="{{ .PrevInSection.RelPermalink }}">{{ .PrevInSection.Title }}</a>
-          {{ end }}
-        </div>
-        <div class="post-nav-next">
-          {{ if .NextInSection }}
-            <a href="{{ .NextInSection.RelPermalink }}">{{ .NextInSection.Title }}</a>
-          {{ end }}
-        </div>
-      </nav>
+      {{/* Previous/next links belong to posts, not standalone pages */}}
+      {{ if eq .Section "posts" }}
+        <nav class="post-navigation">
+          <div class="post-nav-prev">
+            {{ if .PrevInSection }}
+              <a href="{{ .PrevInSection.RelPermalink }}">{{ .PrevInSection.Title }}</a>
+            {{ end }}
+          </div>
+          <div class="post-nav-next">
+            {{ if .NextInSection }}
+              <a href="{{ .NextInSection.RelPermalink }}">{{ .NextInSection.Title }}</a>
+            {{ end }}
+          </div>
+        </nav>
+      {{ end }}
 
       {{/* About the author section: render for posts using author pages when available */}}
       {{ if .Params.authors }}
