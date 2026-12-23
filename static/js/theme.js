@@ -30,6 +30,16 @@
     if(!localStorage.getItem(key)) apply(e.matches);
   });
 
+  // Narrow screens show the site menu behind a "Menu" button
+  const header = document.querySelector('.site-header');
+  const menuBtn = document.getElementById('menu-toggle');
+  if(header && menuBtn){
+    header.classList.add('menu-ready');
+    menuBtn.addEventListener('click', () => {
+      menuBtn.setAttribute('aria-expanded', header.classList.toggle('menu-open'));
+    });
+  }
+
   // Make subheadings clickable anchors
   document.querySelectorAll('.post-content h2[id], .post-content h3[id], .post-content h4[id]').forEach(heading => {
     heading.addEventListener('click', () => {

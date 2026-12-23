@@ -4,7 +4,9 @@
       {{ partial "logo.html" . }}
     </div>
 
-    <nav class="main-nav">
+    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+
+    <nav class="main-nav" id="main-nav">
       <ul>
         {{ $currentPage := . }}
         {{ $site := .Site }}
