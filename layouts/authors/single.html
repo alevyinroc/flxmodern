@@ -20,7 +20,7 @@
             {{ if eq (urlize .) $slug }}{{ $byThisAuthor = true }}{{ end }}
           {{ end }}
           {{ if $byThisAuthor }}
-            <li><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a> <span class="date">{{ $post.Date.Format "Jan 2, 2006" }}</span></li>
+            <li><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></li>
           {{ end }}
         {{ end }}
       </ul>
