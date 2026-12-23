@@ -19,6 +19,8 @@ locale = "en-us"
   colorMode = "light"
   # number of recent posts shown in the sidebar (default 5)
   # recentPosts = 5
+  # placeholder text in the sidebar search box (default "Site Search")
+  # searchPlaceholder = "Site Search"
 
 [pagination]
   pagerSize = 10
