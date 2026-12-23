@@ -3,12 +3,15 @@
     <header class="post-header">
       <h1>{{ .Title }}</h1>
       <div class="meta">
-        {{ $pub := .Date.Format "Jan 2, 2006" }}
-        {{ $mod := .Lastmod.Format "Jan 2, 2006" }}
-        {{ if and (ne $pub $mod) (.Lastmod.After .Date) }}
-          {{ $pub }} (updated {{ $mod }})
-        {{ else }}
-          {{ $pub }}
+        {{/* Dates belong to posts, not standalone pages */}}
+        {{ if eq .Section "posts" }}
+          {{ $pub := .Date.Format "Jan 2, 2006" }}
+          {{ $mod := .Lastmod.Format "Jan 2, 2006" }}
+          {{ if and (ne $pub $mod) (.Lastmod.After .Date) }}
+            {{ $pub }} (updated {{ $mod }})
+          {{ else }}
+            {{ $pub }}
+          {{ end }}
         {{ end }}
         {{ with .Params.authors }}
         <div class="byline">{{ range $i, $a := . }}{{ if gt $i 0 }}, {{ end }}
