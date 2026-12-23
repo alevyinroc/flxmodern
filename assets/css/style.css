@@ -30,6 +30,8 @@ body{font-family: InterLocal, Inter, -apple-system, BlinkMacSystemFont, 'Segoe U
 .site-wrap{padding:2rem 0}
 .header-inner,.footer-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
 .main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+/* No underlines on links, including on hover */
+a{text-decoration:none}
 .main-nav a{color:var(--text);text-decoration:none}
 .main-nav li{position:relative}
 
@@ -178,7 +180,6 @@ body.dark .post-categories a:hover{
 .post-toc nav ul{list-style:none;margin:0;padding:0}
 .post-toc nav li{padding:0.25rem 0}
 .post-toc a{color:var(--accent);text-decoration:none}
-.post-toc a:hover{text-decoration:underline}
 
 /* Sidebar TOC widget: sticky on wide screens, scrollable if tall */
 .widget-toc{
@@ -347,11 +348,6 @@ body.dark .post-categories a:hover{
   color: var(--accent);
   text-decoration: none;
   font-weight: 500;
-}
-
-.post-nav-prev a:hover,
-.post-nav-next a:hover {
-  text-decoration: underline;
 }
 
 /* Add arrow glyphs via CSS so arrows are positioned outside the text */
