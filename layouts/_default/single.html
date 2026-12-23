@@ -10,12 +10,15 @@
         {{ else }}
           {{ $pub }}
         {{ end }}
-        • {{ range $i, $a := .Params.authors }}{{ if gt $i 0 }}, {{ end }}
+        {{ with .Params.authors }}
+        <div class="byline">{{ range $i, $a := . }}{{ if gt $i 0 }}, {{ end }}
           {{- /* Front matter holds the slug; show the name from the author's page */ -}}
           {{- $author := site.GetPage (printf "/authors/%s" (urlize $a)) -}}
           {{- with $author }}<a href="{{ .RelPermalink }}">{{ .Params.name | default .Title }}</a>
           {{- else }}<a href="{{ "authors/" | relURL }}{{ $a | urlize }}">{{ $a }}</a>{{ end -}}
         {{- end }}
+        </div>
+        {{ end }}
       </div>
       {{ if .Params.categories }}
         <div class="post-categories">
