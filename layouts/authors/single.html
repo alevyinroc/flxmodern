@@ -11,10 +11,17 @@
     <section class="author-posts">
       <h2>Posts by {{ .Title }}</h2>
       <ul>
-        {{ $name := .Title }}
-        {{ $posts := where .Site.RegularPages "Section" "posts" }}
-        {{ range where $posts "Params.authors" "intersect" (slice $name) }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="date">{{ .Date.Format "Jan 2, 2006" }}</span></li>
+        {{/* Front matter may hold the slug or the full name; both urlize to the page's folder name */}}
+        {{ $slug := .File.ContentBaseName }}
+        {{ range where .Site.RegularPages "Section" "posts" }}
+          {{ $post := . }}
+          {{ $byThisAuthor := false }}
+          {{ range .Params.authors }}
+            {{ if eq (urlize .) $slug }}{{ $byThisAuthor = true }}{{ end }}
+          {{ end }}
+          {{ if $byThisAuthor }}
+            <li><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a> <span class="date">{{ $post.Date.Format "Jan 2, 2006" }}</span></li>
+          {{ end }}
         {{ end }}
       </ul>
     </section>
