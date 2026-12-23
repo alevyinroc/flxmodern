@@ -67,7 +67,16 @@ body{font-family: InterLocal, Inter, -apple-system, BlinkMacSystemFont, 'Segoe U
   /* Collapse only once the script that reopens it has run */
   .menu-ready #menu-toggle{display:inline-block}
   .menu-ready .main-nav{display:none}
-  .menu-ready.menu-open .main-nav{display:block}
+  .menu-ready.menu-open .main-nav{display:block;max-height:50vh;overflow-y:auto}
+  /* Once scrolled, fit the header on one row: small logo, no subtitle */
+  .site-header.compact .header-inner{gap:0.5rem;padding:0.4rem 0}
+  .site-header.compact .brand{flex-basis:auto}
+  .site-header.compact .logo__link{gap:0.5rem}
+  .site-header.compact .logo__img{height:32px}
+  .site-header.compact .logo__title{font-size:1.05rem}
+  .site-header.compact .logo__tagline{display:none}
+  .site-header.compact .header-actions{order:0}
+  .site-header.compact #menu-toggle{margin-left:auto;padding:0.25rem 0.6rem}
 }
 /* No underlines on links, including on hover */
 a{text-decoration:none}
@@ -89,6 +98,9 @@ a{text-decoration:none}
   min-width:200px;
   box-shadow:0 2px 8px rgba(0,0,0,0.1);
   z-index:10;
+  /* The header no longer scrolls away, so a long list scrolls by itself */
+  max-height:calc(100vh - var(--header-height,0px));
+  overflow-y:auto;
   visibility:hidden;
   opacity:0;
   transition:opacity 0.2s, visibility 0.2s;
@@ -122,7 +134,9 @@ a{text-decoration:none}
 .excerpt{color:var(--muted)}
 .pagination{display:flex;gap:1rem;padding:1rem 0}
 .site-header,.site-footer{background:var(--header-bg);color:var(--header-text);--text:var(--header-text);--accent:var(--header-accent)}
-.site-header{border-bottom:4px solid #cc7325}
+.site-header{position:sticky;top:0;z-index:30;border-bottom:4px solid #cc7325}
+/* theme.js measures the header so anchors and the sidebar stop below it */
+html{scroll-padding-top:var(--header-height,0px)}
 .site-footer{padding:2rem 0;margin-top:2rem}
 /* Return to top: floats bottom right once the page is scrolled */
 #to-top{position:fixed;right:1rem;bottom:1rem;z-index:20;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:#f2e3c6;background:#1b3438;border:2px solid #cc7325;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.25);cursor:pointer}
@@ -278,7 +292,7 @@ body.dark .switch-knob{transform:translateX(1.25rem)}
 /* Sidebar inner container: stick the whole set of widgets as a block */
 .sidebar-inner{display:flex;flex-direction:column;gap:0.75rem}
 /* Starts below the header, then stays in view while the page scrolls */
-.sidebar-inner{position:sticky;top:1.75rem;max-height:calc(100vh - 3.5rem);overflow:auto}
+.sidebar-inner{position:sticky;top:calc(var(--header-height,0px) + 1.75rem);max-height:calc(100vh - var(--header-height,0px) - 3.5rem);overflow:auto}
 @media (max-width:900px){
   .sidebar-inner{position:static;max-height:none;overflow:visible}
 }

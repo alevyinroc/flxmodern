@@ -40,6 +40,25 @@
     });
   }
 
+  // Publish the header's height, which changes with screen width and the menu
+  if(header){
+    const measure = () => document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    new ResizeObserver(measure).observe(header);
+    measure();
+  }
+
+  // Shrink the header once scrolled (the styles only apply on narrow screens).
+  // The two thresholds are far apart so that the change in height can't make
+  // it flip back and forth.
+  if(header){
+    const shrink = () => {
+      if(window.scrollY > 160) header.classList.add('compact');
+      else if(window.scrollY < 10) header.classList.remove('compact');
+    };
+    window.addEventListener('scroll', shrink, {passive: true});
+    shrink();
+  }
+
   // Offer a way back once the reader is well down the page
   const toTop = document.getElementById('to-top');
   if(toTop){
