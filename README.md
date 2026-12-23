@@ -1,51 +1,41 @@
 # flxmodern — Hugo theme
 
-Clean, modern Hugo theme with light/dark modes, simple typography, hierarchical navigation, and built-in Disqus support.
+Modern theme for flxsql.com. Clean, responsive Hugo theme with light/dark modes, simple typography, hierarchical navigation, a sidebar with table of contents, author pages, and Disqus support.
 
-Quick usage
-- Place this theme in your Hugo site's `themes/` directory or use it as a submodule.
-- In your site `config.toml` set:
+See [flxtheme.md](flxtheme.md) for the full feature and file reference.
 
-```toml
-theme = "flxmodern"
+## Installing the theme
 
-# optional Disqus
-# flxmodern — Hugo theme
+Place the theme in your site's `themes/flxmodern` directory, or add it as a git submodule, then set `theme = "flxmodern"` in your site config. If Hugo can't find the theme when using a symlink, copy the theme into your site's `themes/` folder instead.
 
-Clean, modern Hugo theme with light/dark modes, simple typography, hierarchical navigation, and built-in Disqus support.
-
-Quick usage
-
-- Place this theme in your Hugo site's `themes/` directory or add it as a git submodule.
-
-In your site `config.toml` set:
+## Configuration
 
 ```toml
 theme = "flxmodern"
-
-# optional Disqus
-disqusShortname = "YOUR_DISQUS_SHORTNAME"
+locale = "en-us"
 
 [params]
-  # default color scheme: "light" or "dark"; users can toggle in browser
+  # default color scheme: "light" or "dark"; visitors can toggle in the browser
   colorMode = "light"
-  # Number of recent posts shown in the sidebar. Defaults to 5 if omitted.
+  # number of recent posts shown in the sidebar (default 5)
   # recentPosts = 5
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  author = "authors"
+
+# enables automatic heading IDs (needed for heading anchor links)
+[markup.goldmark.parser.heading]
+  autoHeadingID = true
 ```
 
-## Embeds
+### Menus
 
-To embed responsive iframes or videos, wrap the embed in the `.embed-responsive` wrapper. This preserves aspect ratio while constraining the embed to the post column width:
-
-```html
-<div class="embed-responsive">
-  <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
-</div>
-```
-
-If you prefer not to wrap embeds, standalone `<iframe>` and `<video>` elements are also constrained by the theme's CSS as a fallback.
-
-Example menus (hierarchical)
+Menus are hierarchical. A menu entry named `Categories` gets a category dropdown.
 
 ```toml
 [[menu.main]]
@@ -57,38 +47,46 @@ Example menus (hierarchical)
   name = "Categories"
   url = "/categories/"
   weight = 2
-
-[taxonomies]
-  category = "categories"
-  tag = "tags"
-  author = "authors"
 ```
 
-Notes
+### Authors
 
-- This theme ships self-contained CSS and a small JS toggle for dark/light mode. Add self-hosted fonts to `static/fonts/` and update the `head` partial to preload them.
+Create author profiles under `content/authors/`. Posts reference them with the `authors` front matter field.
 
-- Author pages are available via the `authors` taxonomy — create content under `content/authors/`.
+### Comments (Disqus)
 
-Modern theme for flxsql.com
-
-## Disqus / Comments
-
-- To enable Disqus comments set either `disqusShortname` at the site root or `params.disqusShortname` in your site config. Example:
-
-```toml
-disqusShortname = "your_shortname"
-```
-
-Or with params:
+Comments appear on posts in the `posts` section, or on any page with `comments: true` in its front matter. Set your shortname under `[params]`:
 
 ```toml
 [params]
   disqusShortname = "your_shortname"
 ```
 
-- This theme shows the comments block for posts in the `content/posts/` section by default. You can enable comments per-page with `comments: true` in front matter.
+The theme only renders comments when `params.disqusShortname` is set. Hugo's built-in Disqus template reads its own setting, so also set it there if comments don't load:
 
-## Installing the theme
+```toml
+[services.disqus]
+  shortname = "your_shortname"
+```
 
-- Place the theme in your site's `themes/flxmodern` directory and set `theme = "flxmodern"` in your site `config.toml`, or add it as a git submodule. If Hugo can't find the theme when using a symlink, copy the theme into your site's `themes/` folder instead.
+## Embeds
+
+To embed responsive iframes or videos, wrap the embed in `.embed-responsive`. This keeps a 16:9 aspect ratio and constrains the embed to the post column width:
+
+```html
+<div class="embed-responsive">
+  <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
+</div>
+```
+
+Standalone `<iframe>` and `<video>` elements are also constrained by the theme's CSS as a fallback.
+
+## Fonts and assets
+
+The theme ships self-contained CSS and a small JS file for the color toggle and TOC. To use self-hosted fonts, add them to `static/fonts/` and update the `head` partial to preload them.
+
+## Preview
+
+```sh
+hugo server -s exampleSite -D --disableFastRender
+```

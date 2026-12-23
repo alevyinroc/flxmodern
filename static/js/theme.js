@@ -67,63 +67,26 @@
         }
       }
     });
-
-    // After moving elements, recompute sticky offsets for all sidebar widgets
-    updateSidebarStickyOffsets();
   }
 
   adjustSidebarToc();
   window.addEventListener('resize', adjustSidebarToc);
 
-  // Compute stacked sticky offsets for sidebar widgets so they don't overlap
-  function updateSidebarStickyOffsets(){
-    // On desktop, make the whole sidebar-inner fixed so widgets remain
-    // positioned relative to each other. On mobile, revert to normal flow.
-    const sidebarInner = document.querySelector('.sidebar-inner');
+  // Line the top of the sidebar up with the first post box. On list pages a
+  // heading and date sit above that box, and their height varies.
+  function alignSidebar(){
+    const area = document.querySelector('.content-area');
     const sidebar = document.querySelector('.sidebar');
-    if(!sidebarInner || !sidebar) return;
-
-    const isDesktop = window.innerWidth > 900;
-    if(isDesktop){
-      // compute position and width to match sidebar column
-      const rect = sidebar.getBoundingClientRect();
-      const top = 28; // keep small gap from top (1.75rem ~= 28px)
-      sidebarInner.style.position = 'fixed';
-      sidebarInner.style.top = top + 'px';
-      sidebarInner.style.left = rect.left + 'px';
-      sidebarInner.style.width = rect.width + 'px';
-      sidebarInner.style.maxHeight = 'calc(100vh - ' + (top * 2) + 'px)';
-      sidebarInner.style.overflow = 'auto';
-      sidebarInner.style.zIndex = 1000;
-    } else {
-      // clear inline styles to restore normal flow
-      sidebarInner.style.position = '';
-      sidebarInner.style.top = '';
-      sidebarInner.style.left = '';
-      sidebarInner.style.width = '';
-      sidebarInner.style.maxHeight = '';
-      sidebarInner.style.overflow = '';
-      sidebarInner.style.zIndex = '';
-    }
+    const firstBox = document.querySelector('.main-column .post-item, .main-column .post');
+    if(!area || !sidebar) return;
+    const offset = (window.innerWidth > 900 && firstBox)
+      ? firstBox.getBoundingClientRect().top - area.getBoundingClientRect().top
+      : 0;
+    sidebar.style.marginTop = offset + 'px';
   }
 
-  // Recompute sticky offsets on resize and once on load
-  window.addEventListener('resize', updateSidebarStickyOffsets);
-  window.addEventListener('load', updateSidebarStickyOffsets);
-
-  // Recompute when TOC details toggles open/closed (affects height)
-  function attachTocToggleListeners(){
-    const tocs = document.querySelectorAll('.widget-toc');
-    tocs.forEach(d => {
-      if(!d._tocToggleAttached){
-        d.addEventListener('toggle', updateSidebarStickyOffsets);
-        d._tocToggleAttached = true;
-      }
-    });
-  }
-
-  // Attach initially and after TOC moves
-  attachTocToggleListeners();
-  window.addEventListener('resize', attachTocToggleListeners);
+  alignSidebar();
+  window.addEventListener('load', alignSidebar);
+  window.addEventListener('resize', alignSidebar);
 })();
 

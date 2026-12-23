@@ -1,0 +1,14 @@
+{{- /* Header brand, configured by params.logo (image, title, subtitle) */ -}}
+{{- $title := .Site.Params.logo.title | default .Site.Title -}}
+{{- $subtitle := .Site.Params.logo.subtitle | default .Site.Params.subtitle -}}
+<a class="logo__link" href="{{ "" | relLangURL }}" rel="home">
+  {{- with .Site.Params.logo.image }}
+  <img class="logo__img" src="{{ . | relURL }}" alt="">
+  {{- end }}
+  <span class="logo__text">
+    <span class="logo__title">{{ $title }}</span>
+    {{- with $subtitle }}
+    <span class="logo__tagline">{{ . }}</span>
+    {{- end }}
+  </span>
+</a>
