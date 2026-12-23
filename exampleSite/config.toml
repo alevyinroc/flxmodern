@@ -1,8 +1,7 @@
 baseURL = "http://example.org/"
 title = "flxmodern example"
 theme = "flxmodern"
-languageCode = "en-us"
-paginate = 10
+locale = "en-us"
 
 # Optional Disqus shortname (uncomment and set to enable comments)
 # disqusShortname = "your_shortname"
@@ -16,6 +15,9 @@ paginate = 10
 [markup.goldmark.parser.heading]
   # Auto-generate IDs for headings so they can be linked directly
   autoHeadingID = true
+
+[pagination]
+  pagerSize = 10
 
 [taxonomies]
   category = "categories"
