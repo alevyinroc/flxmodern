@@ -35,7 +35,11 @@
     </nav>
 
     <div class="header-actions">
-      <button id="theme-toggle" aria-label="Toggle color mode">Toggle</button>
+      <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="mode-label mode-light" aria-hidden="true">Light</span>
+        <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        <span class="mode-label mode-dark" aria-hidden="true">Dark</span>
+      </button>
     </div>
   </div>
 </header>
