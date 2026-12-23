@@ -10,12 +10,15 @@
         {{ else }}
           {{ $pub }}
         {{ end }}
-        • {{ range $i, $a := .Params.authors }}{{ if gt $i 0 }}, {{ end }}
+        {{ with .Params.authors }}
+        <div class="byline">{{ range $i, $a := . }}{{ if gt $i 0 }}, {{ end }}
           {{- /* Front matter holds the slug; show the name from the author's page */ -}}
           {{- $author := site.GetPage (printf "/authors/%s" (urlize $a)) -}}
           {{- with $author }}<a href="{{ .RelPermalink }}">{{ .Params.name | default .Title }}</a>
           {{- else }}<a href="{{ "authors/" | relURL }}{{ $a | urlize }}">{{ $a }}</a>{{ end -}}
         {{- end }}
+        </div>
+        {{ end }}
       </div>
       {{ if .Params.categories }}
         <div class="post-categories">
@@ -47,7 +50,7 @@
       {{/* About the author section: render for posts using author pages when available */}}
       {{ if .Params.authors }}
         <section class="about-author">
-          <h2>About the Author</h2>
+          <h2>About the Author{{ if gt (len .Params.authors) 1 }}s{{ end }}</h2>
           {{ range .Params.authors }}
             {{ $name := . }}
               {{/* Try multiple strategies to find an author page: by slug, by Title, by Params.name, or by file base name. Use Scratch to store result. */}}
@@ -68,7 +71,7 @@
               {{ $authorPage := $.Scratch.Get "authorPage" }}
               {{ if $authorPage }}
               <div class="author-card">
-                  {{ with $authorPage.Params.avatar }}<img class="author-avatar" src="{{ . | relURL }}" alt="{{ $authorPage.Title }}">{{ end }}
+                  <img class="author-avatar" src="{{ $authorPage.Params.avatar | default "/images/authors/default.svg" | relURL }}" alt="{{ $authorPage.Title }}">
                 <div class="author-meta">
                   <h3><a href="{{ $authorPage.RelPermalink }}">{{ $authorPage.Title }}</a></h3>
                   {{ with $authorPage.Params.role }}<div class="author-role">{{ . }}</div>{{ end }}
@@ -77,6 +80,7 @@
               </div>
             {{ else }}
               <div class="author-card">
+                <img class="author-avatar" src="{{ "/images/authors/default.svg" | relURL }}" alt="{{ $name }}">
                 <div class="author-meta"><h3>{{ $name }}</h3></div>
               </div>
             {{ end }}
