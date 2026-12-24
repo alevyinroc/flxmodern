@@ -5,7 +5,7 @@
     {{ $root := . }}
     {{ $root.Scratch.Set "lastDate" "" }}
     {{ range $paginator.Pages }}
-      {{ $date := .Date.Format "Jan 2, 2006" }}
+      {{ $date := .Date.Format (site.Params.dateformat | default "January 2, 2006") }}
       {{ if ne ($root.Scratch.Get "lastDate") $date }}
         <li class="post-date"><strong>{{ $date }}</strong></li>
         {{ $root.Scratch.Set "lastDate" $date }}
