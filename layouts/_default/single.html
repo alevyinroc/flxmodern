@@ -1,6 +1,6 @@
 {{ define "main" }}
   <article class="post">
-    <header class="post-header">
+    <header class="post-header{{ if eq .Section "posts" }} ruled{{ end }}">
       <h1>{{ .Title }}</h1>
       <div class="meta">
         {{/* Dates belong to posts, not standalone pages */}}
