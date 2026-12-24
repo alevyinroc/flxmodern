@@ -12,6 +12,7 @@
   --header-text: #f2e3c6;
   --header-accent: #e8974a;
   --container-bg: var(--panel);
+  --stripe: #cc7325; /* under the header and under post titles */
   --container-width: 90%;
   --main-col: 75%;
   --sidebar-col: 20%;
@@ -134,7 +135,7 @@ a{text-decoration:none}
 .excerpt{color:var(--muted)}
 .pagination{display:flex;gap:1rem;padding:1rem 0}
 .site-header,.site-footer{background:var(--header-bg);color:var(--header-text);--text:var(--header-text);--accent:var(--header-accent)}
-.site-header{position:sticky;top:0;z-index:30;border-bottom:4px solid #cc7325}
+.site-header{position:sticky;top:0;z-index:30;border-bottom:4px solid var(--stripe)}
 /* theme.js measures the header so anchors and the sidebar stop below it */
 html{scroll-padding-top:var(--header-height,0px)}
 .site-footer{padding:2rem 0;margin-top:2rem}
@@ -153,7 +154,12 @@ body.dark .switch-knob{transform:translateX(1.25rem)}
 /* Post panels (single + index) */
 .post{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:1.25rem}
 .post .post-header{margin:0 0 0.75rem 0}
+.post .post-header.ruled{padding-bottom:0.75rem;border-bottom:4px solid var(--stripe);margin-bottom:1rem}
 .post .post-content{padding-top:0}
+/* Quotations sit on an orange tint */
+.post-content blockquote{background:var(--tint);border-radius:8px;margin:1rem 0;padding:0.75rem 1.25rem}
+.post-content blockquote > :first-child{margin-top:0}
+.post-content blockquote > :last-child{margin-bottom:0}
 
 /* Sidebar widget panel */
 .widget-panel{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:0.75rem;margin-bottom:1rem}
