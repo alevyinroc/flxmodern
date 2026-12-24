@@ -3,8 +3,9 @@ title = "flxmodern example"
 theme = "flxmodern"
 locale = "en-us"
 
-# Optional Disqus shortname (uncomment and set to enable comments)
-# disqusShortname = "your_shortname"
+# Optional Disqus comments (uncomment and set to enable)
+# [services.disqus]
+#   shortname = "your_shortname"
 
 [params]
   # default color scheme: "light" or "dark"
