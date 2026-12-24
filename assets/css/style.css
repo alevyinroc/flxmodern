@@ -42,7 +42,8 @@ body.dark{
 *{box-sizing:border-box}
 /* :where keeps this below the class rules that color particular links */
 :where(body) a{color:var(--accent)}
-body{font-family: InterLocal, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--text); margin:0;}
+body{font-family: var(--font-body, InterLocal), Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--text); margin:0;}
+h1,h2,h3,h4,h5,h6,.logo__title,.post-toc summary{font-family:var(--font-heading, inherit)}
 .container{width:var(--container-width); margin:0 auto;}
 .site-wrap{padding:2rem 0}
 .header-inner,.footer-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}

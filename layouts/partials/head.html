@@ -13,8 +13,29 @@
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
 {{- end }}
 
+{{- /* params.googleFontsLink loads a Google Fonts stylesheet. params.bodyFont and
+       params.headingFont choose families; the body defaults to the link's first
+       family, and headings default to the body font. */}}
+{{- $bodyFont := .Site.Params.bodyFont }}
+{{- with .Site.Params.googleFontsLink }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ . }}">
+{{- if not $bodyFont }}
+{{- with findRESubmatch `[?&]family=([^:&]+)` . 1 }}
+{{- $bodyFont = index . 0 1 | replaceRE `\+|%20` " " }}
+{{- end }}
+{{- end }}
+{{- else }}
 {{/* Example preload for a self-hosted font placed in `static/fonts/` */}}
 <link rel="preload" href="{{ "fonts/Inter-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{/* If you add fonts to `static/fonts/`, the CSS `@font-face` in `assets/css/style.css` will reference them. */}}
+{{- end }}
+{{- $vars := slice }}
+{{- with $bodyFont }}{{ $vars = $vars | append (printf "--font-body:'%s'" (replaceRE `[^A-Za-z0-9 -]` "" .)) }}{{ end }}
+{{- with .Site.Params.headingFont }}{{ $vars = $vars | append (printf "--font-heading:'%s'" (replaceRE `[^A-Za-z0-9 -]` "" .)) }}{{ end }}
+{{- with $vars }}
+<style>:root{ {{- delimit . ";" | safeCSS -}} }</style>
+{{- end }}
 
 {{ block "head_extra" . }}{{ end }}

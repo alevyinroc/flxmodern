@@ -21,6 +21,11 @@ locale = "en-us"
   # recentPosts = 5
   # placeholder text in the sidebar search box (default "Site Search")
   # searchPlaceholder = "Site Search"
+  # Google Fonts stylesheet, and which of its families to use. bodyFont defaults
+  # to the first family in the link; headingFont defaults to the body font.
+  # googleFontsLink = "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Merriweather:wght@700&display=swap"
+  # bodyFont = "Inter"
+  # headingFont = "Merriweather"
 
 [pagination]
   pagerSize = 10
