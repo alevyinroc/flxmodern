@@ -13,26 +13,20 @@
             {{ $pub }}
           {{ end }}
         {{ end }}
-        {{ with .Params.authors }}
-        <div class="byline">{{ range $i, $a := . }}{{ if gt $i 0 }}, {{ end }}
-          {{- /* Front matter holds the slug; show the name from the author's page */ -}}
-          {{- $author := site.GetPage (printf "/authors/%s" (urlize $a)) -}}
-          {{- with $author }}<a href="{{ .RelPermalink }}">{{ .Params.name | default .Title }}</a>
-          {{- else }}<a href="{{ "authors/" | relURL }}{{ $a | urlize }}">{{ $a }}</a>{{ end -}}
-        {{- end }}
-        </div>
-        {{ end }}
       </div>
-      {{ if .Params.categories }}
-        <div class="post-categories">
-          {{ range .Params.categories }}<a href="{{ "/categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
-        </div>
-      {{ end }}
     </header>
 
     {{/* Table of contents moved to the sidebar widget */}}
 
     <div class="post-content">{{ .Content }}</div>
+
+      {{/* Categories, then tags (marked with #), under the post body */}}
+      {{ if or .Params.categories .Params.tags }}
+        <div class="post-categories">
+          {{- range .Params.categories }}{{ with . }}<a href="{{ "/categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}{{ end -}}
+          {{- range .Params.tags }}{{ with . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}{{ end -}}
+        </div>
+      {{ end }}
 
       {{/* Previous/next links belong to posts, not standalone pages */}}
       {{ if eq .Section "posts" }}
