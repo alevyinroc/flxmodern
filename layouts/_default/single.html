@@ -5,10 +5,11 @@
       <div class="meta">
         {{/* Dates belong to posts, not standalone pages */}}
         {{ if eq .Section "posts" }}
-          {{ $pub := .Date.Format "Jan 2, 2006" }}
-          {{ $mod := .Lastmod.Format "Jan 2, 2006" }}
+          {{ $format := site.Params.dateformat | default "January 2, 2006" }}
+          {{ $pub := .Date.Format $format }}
+          {{ $mod := .Lastmod.Format $format }}
           {{ if and (ne $pub $mod) (.Lastmod.After .Date) }}
-            {{ $pub }} (updated {{ $mod }})
+            {{ $pub }} <span class="updated">(updated {{ $mod }})</span>
           {{ else }}
             {{ $pub }}
           {{ end }}

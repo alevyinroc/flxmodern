@@ -21,6 +21,8 @@ locale = "en-us"
   # recentPosts = 5
   # placeholder text in the sidebar search box (default "Site Search")
   # searchPlaceholder = "Site Search"
+  # date format, written as Go's reference date (default "January 2, 2006")
+  # dateformat = "January 2, 2006"
   # Google Fonts stylesheet, and which of its families to use. bodyFont defaults
   # to the first family in the link; headingFont defaults to the body font.
   # googleFontsLink = "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Merriweather:wght@700&display=swap"
