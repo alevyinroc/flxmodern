@@ -1,10 +1,7 @@
-{{ $p := . }}
-
-{{/* Show comments when the page front matter sets `comments: true` OR the page is in the `posts` section */}}
-{{ if or (eq (default false $p.Params.comments) true) (eq $p.Section "posts") }}
-  {{ with $p.Site.Params.disqusShortname }}
-    {{ template "_internal/disqus.html" $p }}
-  {{ else }}
-    <!-- Disqus not configured: set `params.disqusShortname` in site config -->
-  {{ end }}
-{{ end }}
+{{- /* Disqus, when services.disqus.shortname is set. Posts have comments unless
+   front matter says `comments: false`; other pages need `comments: true`. */ -}}
+{{- if and site.Config.Services.Disqus.Shortname (.Params.comments | default (eq .Section "posts")) }}
+  <section class="comments">
+    {{ partial "disqus.html" . }}
+  </section>
+{{- end }}

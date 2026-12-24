@@ -44,7 +44,7 @@ The theme's stylesheet is a Hugo asset at `assets/css/style.css`, not a static f
 
 - Author content lives in `content/authors/`. Profile pages show profile content and posts matching the profile title against the post's `authors` front matter.
 - The post author lookup tries the author slug, page title, `params.name`, and file basename. Author front matter can supply `avatar`, `role`, and `bio`.
-- Disqus is rendered for posts in the `posts` section, or for another page with `comments: true`, when `params.disqusShortname` is configured.
+- Disqus is rendered when `services.disqus.shortname` is configured: on posts unless they set `comments: false`, and on other pages with `comments: true`.
 
 ## Configuration
 
@@ -57,7 +57,9 @@ paginate = 10
 [params]
   colorMode = "light"
   recentPosts = 5
-  disqusShortname = "YOUR_DISQUS_SHORTNAME"
+
+[services.disqus]
+  shortname = "YOUR_DISQUS_SHORTNAME"
 
 [taxonomies]
   category = "categories"
@@ -124,4 +126,3 @@ The theme was also validated by building the consuming `flxsql` site with Hugo `
 
 - The heading link glyph is currently a persistent chain-link emoji, not a hover-only `#`. Heading click handling is JavaScript-based; automatic IDs must be enabled or supplied by the site.
 - The current `assets/css/style.css` does not contain a drop-cap rule, so post first letters currently render normally.
-- The theme's Disqus partial reads `params.disqusShortname`; configure it under `[params]` as shown above.

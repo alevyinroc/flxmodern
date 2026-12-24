@@ -64,19 +64,14 @@ Create author profiles under `content/authors/`. Posts reference them with the `
 
 ### Comments (Disqus)
 
-Comments appear on posts in the `posts` section, or on any page with `comments: true` in its front matter. Set your shortname under `[params]`:
-
-```toml
-[params]
-  disqusShortname = "your_shortname"
-```
-
-The theme only renders comments when `params.disqusShortname` is set. Hugo's built-in Disqus template reads its own setting, so also set it there if comments don't load:
+Set your shortname in Hugo's standard place:
 
 ```toml
 [services.disqus]
   shortname = "your_shortname"
 ```
+
+Posts in the `posts` section then show comments, unless a post has `comments: false` in its front matter. Other pages show them with `comments: true`. `hugo server` shows a placeholder message instead of comments.
 
 ## Embeds
 
